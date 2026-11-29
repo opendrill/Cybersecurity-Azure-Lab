@@ -1,8 +1,6 @@
 # Cybersecurity-Azure-Lab
 I built this lab to practice using Microsoft Azure, basic networking, playbooks, bicep, KQL, basic governance with Azure policies and RBAC, etc.
-
-##Disclaimer: Please read the WriteUp for a more detailed explanation with screenshots:
-![WriteUp](WriteUp.pdf) for more info
+Please read the WriteUp for a more detailed explanation with screenshots: ![WriteUp](WriteUp.pdf)
 
 ## Intro
 This is a personal project that i am undertaking independently to learn how to properly use Azure and tools within Azure, including bicep, log analytics, KQL, Sentinel, Bastion, playbooks, Azure Policies and RBAC.
@@ -29,20 +27,23 @@ This resource group will contain;
 - Data collection rule.
 - Playbook for blocking attacker IP addresses.
 
-##Architecture Diagram
+## Architecture Diagram
 Please see the Architecture diagram in this repository for a more clear overview:
 ![Architecture diagram](ArchitectureDiagram.drawio.png)
 
-##Deploying everything:
-###Command to run:
+## Deploying everything:
+### Command to run:
+```bash
+az deployment sub create --location ukwest --template-file infra/main.bicep \
+--parameters sshPubKey="$(cat ~/.ssh/PubKeyFile.pub)" adminPassword="ExamplePassword123"
+```
 This command may have to be run twice, this is due to how long it takes for Azure to recognise that a new table has been added into the log analytics workspace.
--az deployment sub create --location ukwest --template-file infra/main.bicep --parameters sshPubKey="$(cat ~/.ssh/PubKeyFile.pub)" adminPassword="ExamplePassword123"
 
-###Warnings:
--In the MS Defender portal you'll have to go into SIEM settings and connect the log analytics workspace through the GUI.
--The analytics rule is not deployed automatically, I made this manually through the Defender portal GUI, read ![WriteUp](WriteUp.pdf) for more info.
+### Warnings:
+- In the MS Defender portal you'll have to go into SIEM settings and connect the log analytics workspace through the GUI.
+- The analytics rule is not deployed automatically, I made this manually through the Defender portal GUI, read ![WriteUp](WriteUp.pdf) for more info.
 
-###RBAC roles to assign:
--At the subscription level, go to IAM, and assign Network Contributor to the playbook(Logic App), so it can modify NSG rules.
--At the subscription level, go to IAM, and assign Microsoft Sentinel Contributor to your user account.
--At the subscription level, go to IAM, and assign Microsoft Sentinel Automation Contributor to your user account.
+### RBAC roles to assign:
+- At the subscription level, go to IAM, and assign Network Contributor to the playbook(Logic App), so it can modify NSG rules.
+- At the subscription level, go to IAM, and assign Microsoft Sentinel Contributor to your user account.
+- At the subscription level, go to IAM, and assign Microsoft Sentinel Automation Contributor to your user account.
